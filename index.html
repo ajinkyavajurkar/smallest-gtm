@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM Perspective on Smallest.ai by Ajinkya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C0C0C;
+    --bg-card: #141414;
+    --bg-card-hover: #1A1A1A;
+    --border: #242424;
+    --border-light: #2E2E2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8A8A8A;
+    --text-muted: #555;
+    --accent: #7CFC5E;
+    --accent-dim: rgba(124,252,94,0.12);
+    --accent-dim2: rgba(124,252,94,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12,12,12,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* SECTIONS */
+  section { padding: 120px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-full { max-width: 100%; padding-left: 0; padding-right: 0; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding-top: 140px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+  .hero-scroll {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    font-family: 'DM Mono', monospace;
+    text-decoration: none;
+    transition: color 0.2s;
+    animation: pulse-down 2s ease-in-out infinite;
+  }
+  .hero-scroll:hover { color: var(--accent); }
+  .hero-scroll svg { transition: transform 0.2s; }
+  .hero-scroll:hover svg { transform: translateY(3px); }
+  @keyframes pulse-down {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(5px); opacity: 1; }
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  h2 {
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 48px;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 48px;
+  }
+
+  /* ICP MAP */
+  .market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .market-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .market-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .market-flag { font-size: 20px; }
+  .market-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .vertical-list { display: flex; flex-direction: column; gap: 10px; }
+  .vertical-item {
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .vertical-item.open { border-color: var(--accent); }
+  .vertical-trigger {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-card-hover);
+    transition: background 0.2s;
+  }
+  .vertical-item.open .vertical-trigger { background: var(--accent-dim); }
+  .vertical-trigger:hover { background: var(--accent-dim2); }
+  .v-left { display: flex; flex-direction: column; gap: 3px; }
+  .v-name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .v-personas {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .v-arrow {
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: transform 0.25s, color 0.2s;
+    flex-shrink: 0;
+  }
+  .vertical-item.open .v-arrow { transform: rotate(90deg); color: var(--accent); }
+
+  .vertical-accounts {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .vertical-item.open .vertical-accounts { max-height: 1000px; }
+  .accounts-inner { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  .account-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .account-card:hover { border-color: var(--border-light); }
+  .account-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .account-descriptor {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .account-reason {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid rgba(124,252,94,0.25);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  /* BATTLE CARDS */
+  .battle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .battle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .battle-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .battle-row {
+    margin-bottom: 14px;
+  }
+  .battle-row-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .battle-row-val {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .battle-line {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1.5;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    margin: 18px 0 14px;
+  }
+  .battle-proof {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    background: var(--accent-dim2);
+    border-radius: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+  }
+
+  /* ROI FORM */
+  #roi { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .roi-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .roi-form-fields {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .roi-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .roi-field-group { display: flex; flex-direction: column; gap: 6px; }
+  .roi-field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .roi-field-input {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .roi-field-input::placeholder { color: var(--text-muted); }
+  .roi-field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,252,94,0.08);
+  }
+  .roi-input-with-unit {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .roi-unit {
+    position: absolute;
+    right: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .roi-unit-left {
+    left: 12px;
+    right: auto;
+  }
+  .roi-field-input--prefixed { padding-left: 24px; }
+  .roi-field-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .roi-cta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0C0C0C;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 4px;
+  }
+  .roi-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+  .roi-cta:active { transform: translateY(0); }
+  .roi-cta-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+  /* Success state */
+  .roi-success-box {
+    background: var(--bg);
+    border: 1px solid rgba(124,252,94,0.3);
+    border-radius: 12px;
+    padding: 40px 28px;
+    text-align: center;
+  }
+  .roi-success-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .roi-success-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .roi-success-msg {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  /* Context panel */
+  .roi-context {
+    padding: 4px 0;
+  }
+  .roi-context-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .roi-context-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .roi-context-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .roi-context-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .roi-context-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .roi-context-divider {
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  .roi-context-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 80px 48px 48px;
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-statement {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin-bottom: 40px;
+  }
+  .footer-statement strong { color: var(--text-primary); }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 48px; }
+  .footer-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 18px;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .footer-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim2);
+  }
+  .footer-bottom {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* SCROLL PROGRESS */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--accent);
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .divider { margin: 0 24px; }
+    .market-grid { grid-template-columns: 1fr; }
+    .battle-grid { grid-template-columns: 1fr; }
+    .roi-layout { grid-template-columns: 1fr; }
+    footer { padding: 60px 24px 40px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav>
+  <div class="nav-logo">Ajinkya · BDM Perspective</div>
+  <div class="nav-links">
+    <a href="#icp">ICP</a>
+    <a href="#battle">Battle Cards</a>
+    <a href="#roi">ROI Calculator</a>
+    <a href="#footer">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">GTM Perspective · Smallest.ai · May 2026</div>
+  <h1>How I'd build the<br><em>outbound motion</em><br>for Smallest.ai.</h1>
+  <p class="hero-sub">This isn't a cover letter. It's a working GTM document: the ICP I'd target, the accounts I'd prioritize, how I'd approach competitive deals, and a lead magnet I'd suggest building.<br><br>It's written from the perspective of someone who has been through multiple GTM motions, from business development to building partner ecosystems, at a 0→1 Silicon Valley deep-tech startup selling to enterprises globally.</p>
+  <a href="#icp" class="hero-scroll">
+    Scroll to explore
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M3 9l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<hr class="divider">
+
+<!-- ICP MAP -->
+<section id="icp">
+  <div class="section-label">01 · ICP Map</div>
+  <h2>Who we target</h2>
+  <p class="section-desc">Click any vertical to see the accounts I'd prioritize first, and why they're the right fit for Atoms.</p>
+
+  <div class="market-grid">
+
+    <!-- INDIA -->
+    <div class="market-block">
+      <div class="market-header">
+        <span class="market-flag">🇮🇳</span>
+        <span class="market-name">India</span>
+      </div>
+      <div class="vertical-list">
+
+        <div class="vertical-item" onclick="toggleVertical(this)">
+          <div class="vertical-trigger">
+            <div class="v-left">
+              <span class="v-name">NBFC</span>
+              <span class="v-personas">Head of Collections · Chief Risk Officer</span>
+            </div>
+            <span class="v-arrow">›</span>
+          </div>
+          <div class="vertical-accounts">
+            <div class="accounts-inner">
+              <div class="account-card">
+                <div class="account-name">Shriram Finance</div>
+                <div class="account-descriptor">₹2.4L Cr AUM · Vehicle & SME lending</div>
+                <div class="account-reason">Massive rural borrower base across linguistically diverse states. Atoms running multilingual collections reminders is direct, measurable ROI.</div>
+                <div class="pill-row"><span class="pill">Collections</span><span class="pill">Multilingual</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Muthoot Finance</div>
+                <div class="account-descriptor">Gold lending NBFC · 30M+ customers</div>
+                <div class="account-reason">Gold loan customers need urgent auction deadline reminders. High-frequency, high-urgency outbound. A perfect Atoms use case.</div>
+                <div class="pill-row"><span class="pill">Loan Reminders</span><span class="pill">Outbound</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Poonawalla Fincorp</div>
+                <div class="account-descriptor">Retail & personal loans · AI-first leadership</div>
+                <div class="account-reason">Publicly committed to AI handling 80% of voice interactions. The conversation skips "why AI" and goes straight to "which vendor."</div>
+                <div class="pill-row"><span class="pill">Customer Support</span><span class="pill">Inbound Automation</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-item" onclick="toggleVertical(this)">
+          <div class="vertical-trigger">
+            <div class="v-left">
+              <span class="v-name">Neobank / Fintech</span>
+              <span class="v-personas">Chief AI Officer · CTO · Head of Product</span>
+            </div>
+            <span class="v-arrow">›</span>
+          </div>
+          <div class="vertical-accounts">
+            <div class="accounts-inner">
+              <div class="account-card">
+                <div class="account-name">Jupiter</div>
+                <div class="account-descriptor">8M users · Consumer neobank</div>
+                <div class="account-reason">Transaction spikes create support surges they can't staff for. Atoms handles inbound volume without headcount growth.</div>
+                <div class="pill-row"><span class="pill">Inbound Support</span><span class="pill">Transaction Queries</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Freo</div>
+                <div class="account-descriptor">Credit-led neobank · BNPL + credit line</div>
+                <div class="account-reason">Two use cases in one: collections on the credit side, support on the banking side. One vendor for both.</div>
+                <div class="pill-row"><span class="pill">Collections</span><span class="pill">Customer Support</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Slice (Uni)</div>
+                <div class="account-descriptor">Credit card + UPI · Young urban users</div>
+                <div class="account-reason">High-volume low-ticket product means millions of small interactions. Clean deployment path — no legacy IVR to replace.</div>
+                <div class="pill-row"><span class="pill">Payment Reminders</span><span class="pill">EMI Queries</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-item" onclick="toggleVertical(this)">
+          <div class="vertical-trigger">
+            <div class="v-left">
+              <span class="v-name">CPG</span>
+              <span class="v-personas">Head of CX · Chief Digital Officer</span>
+            </div>
+            <span class="v-arrow">›</span>
+          </div>
+          <div class="vertical-accounts">
+            <div class="accounts-inner">
+              <div class="account-card">
+                <div class="account-name">Marico</div>
+                <div class="account-descriptor">FMCG giant · Parachute, Saffola</div>
+                <div class="account-reason">Distributor network across Tier 2–4 India calls in for order status and scheme queries. Atoms replacing first-touch in regional languages is directly quantifiable.</div>
+                <div class="pill-row"><span class="pill">Distributor Support</span><span class="pill">Order Queries</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- US -->
+    <div class="market-block">
+      <div class="market-header">
+        <span class="market-flag">🇺🇸</span>
+        <span class="market-name">United States</span>
+      </div>
+      <div class="vertical-list">
+
+        <div class="vertical-item" onclick="toggleVertical(this)">
+          <div class="vertical-trigger">
+            <div class="v-left">
+              <span class="v-name">Fintech</span>
+              <span class="v-personas">Chief AI Officer · VP Engineering · Head of CX</span>
+            </div>
+            <span class="v-arrow">›</span>
+          </div>
+          <div class="vertical-accounts">
+            <div class="accounts-inner">
+              <div class="account-card">
+                <div class="account-name">Chime</div>
+                <div class="account-descriptor">38M+ users · Largest US neobank</div>
+                <div class="account-reason">Tens of millions of transactions monthly. Customer base calls more than it chats. Voice quality is the differentiator where text bots fall short.</div>
+                <div class="pill-row"><span class="pill">Inbound Support</span><span class="pill">Dispute Resolution</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Klarna</div>
+                <div class="account-descriptor">BNPL leader · US expansion push</div>
+                <div class="account-reason">Active AI buyer, already reducing headcount. The question is which vendor. Smallest wins on voice quality and latency where text-first tools hit limits.</div>
+                <div class="pill-row"><span class="pill">Payment Reminders</span><span class="pill">Collections</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">SoFi</div>
+                <div class="account-descriptor">Full-stack fintech bank · Loans + investing</div>
+                <div class="account-reason">Regulated bank charter means compliant, auditable voice AI is non-negotiable. On-prem option unlocks their procurement checklist.</div>
+                <div class="pill-row"><span class="pill">Loan Servicing</span><span class="pill">Compliance-grade</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vertical-item" onclick="toggleVertical(this)">
+          <div class="vertical-trigger">
+            <div class="v-left">
+              <span class="v-name">CPG</span>
+              <span class="v-personas">Head of CX · Chief Digital Officer</span>
+            </div>
+            <span class="v-arrow">›</span>
+          </div>
+          <div class="vertical-accounts">
+            <div class="accounts-inner">
+              <div class="account-card">
+                <div class="account-name">Procter & Gamble</div>
+                <div class="account-descriptor">$80B+ revenue · Legacy IVR infrastructure</div>
+                <div class="account-reason">Millions of inbound consumer calls. Legacy IVR is universally hated. High-ACV, long-term contract replacement play with full AI budget.</div>
+                <div class="pill-row"><span class="pill">IVR Modernization</span><span class="pill">Consumer Support</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Instacart</div>
+                <div class="account-descriptor">Grocery delivery · Consumer + shopper ops</div>
+                <div class="account-reason">Two high-volume call types: consumer order issues and shopper ops. A 100ms agent resolving "where is my order" beats a 12-minute queue decisively.</div>
+                <div class="pill-row"><span class="pill">Order Support</span><span class="pill">Shopper Ops</span></div>
+              </div>
+              <div class="account-card">
+                <div class="account-name">Chewy</div>
+                <div class="account-descriptor">Pet e-commerce · Brand known for CX</div>
+                <div class="account-reason">Brand built on customer service quality. Wants to preserve CX while reducing cost. Voice quality that sounds human, not robotic, is exactly what justifies the switch.</div>
+                <div class="pill-row"><span class="pill">Subscription Support</span><span class="pill">CX-quality Voice</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BATTLE CARDS -->
+<section id="battle">
+  <div class="section-label">02 · Competitive Intelligence</div>
+  <h2>How we win the room</h2>
+  <p class="section-desc">Two objections come up in almost every deal. Here's how to handle them before they're raised.</p>
+
+  <div class="battle-grid">
+
+    <div class="battle-card">
+      <div class="battle-name">ElevenLabs</div>
+      <div class="battle-row">
+        <div class="battle-row-label">Their strength</div>
+        <div class="battle-row-val">Voice quality for media, content creators, and developers, with strong TTS with broad developer adoption and deployment flexibility.</div>
+      </div>
+      <div class="battle-row">
+        <div class="battle-row-label">Where we differ: Stack</div>
+        <div class="battle-row-val">ElevenLabs focuses on voice models and deployment modes. Smallest presents TTS, STT, SLM, and voice agents as one integrated platform. Less stitching, less vendor sprawl for production teams.</div>
+      </div>
+      <div class="battle-row">
+        <div class="battle-row-label">Where we differ: Language depth</div>
+        <div class="battle-row-val">Multilingual support is available on both sides, but Smallest is built local-accent-first across 30+ languages. That distinction matters when your use case is regional collections or distributor support in Tier 2–4 markets.</div>
+      </div>
+      <div class="battle-line">"ElevenLabs gives you voice. Smallest gives you a voice agent: TTS, STT, orchestration, and model logic in one stack."</div>
+      <div class="battle-proof">One stack: TTS (Lightning) · STT (Pulse) · SLM (Electron) · Agents (Atoms) · 30+ languages with local-accent emphasis</div>
+    </div>
+
+    <div class="battle-card">
+      <div class="battle-name">Twilio</div>
+      <div class="battle-row">
+        <div class="battle-row-label">Their strength</div>
+        <div class="battle-row-val">Broad communications platform with programmable voice, conversation relay, and a massive developer ecosystem, well-established in procurement shortlists.</div>
+      </div>
+      <div class="battle-row">
+        <div class="battle-row-label">Where we differ: Product focus</div>
+        <div class="battle-row-val">Twilio frames itself as a general communications and Voice AI platform with building blocks. Smallest is purpose-built for AI voice agents, not a layer on top of comms infrastructure, but a voice-native product from the ground up.</div>
+      </div>
+      <div class="battle-row">
+        <div class="battle-row-label">Where we differ: Cost at scale</div>
+        <div class="battle-row-val">Twilio's usage-based pricing across voice minutes, APIs, and conversation features adds complexity at high volumes. Smallest pitches a cleaner cost story for high-volume voice-agent workloads, with fewer moving parts, more predictable at scale.</div>
+      </div>
+      <div class="battle-row">
+        <div class="battle-row-label">Where we differ: AI-first fit</div>
+        <div class="battle-row-val">Twilio's product pages still lead with communications infrastructure, with voice AI layered on top. When a buyer's brief is an AI agent platform, not programmable voice, Smallest's AI-native positioning is the more natural fit.</div>
+      </div>
+      <div class="battle-line">"Twilio gives you building blocks. Smallest gives you a voice agent platform, built AI-first, not communications-first."</div>
+      <div class="battle-proof">Voice-native architecture · Purpose-built for AI agent workloads · Faster time-to-market · Fewer integrations to manage</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ROI FORM -->
+<section id="roi" class="section-full" style="padding:0;">
+  <div style="max-width:1100px; margin:0 auto; padding:120px 48px;">
+    <div class="section-label">03 · Lead Magnet Concept</div>
+    <h2>What could voice AI save you?</h2>
+    <p class="section-desc">Fill in your current call operations. We'll send you a personalised ROI report showing exactly what Atoms could save your team, no generic estimates.</p>
+
+    <div class="roi-layout">
+
+      <!-- FORM -->
+      <div id="roi-form-wrap">
+        <div class="roi-form-fields">
+
+          <div class="roi-field-row">
+            <div class="roi-field-group">
+              <label class="roi-field-label" for="f-company">Company Name</label>
+              <input class="roi-field-input" type="text" id="f-company" placeholder="e.g. Muthoot Finance">
+            </div>
+            <div class="roi-field-group">
+              <label class="roi-field-label" for="f-name">Your Name</label>
+              <input class="roi-field-input" type="text" id="f-name" placeholder="e.g. Priya Sharma">
+            </div>
+          </div>
+
+          <div class="roi-field-group" style="margin-bottom:20px;">
+            <label class="roi-field-label" for="f-email">Work Email</label>
+            <input class="roi-field-input" type="email" id="f-email" placeholder="you@company.com">
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:20px; margin-bottom:20px;">
+            <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Your current call operations</p>
+
+            <div class="roi-field-row">
+              <div class="roi-field-group">
+                <label class="roi-field-label" for="f-volume">Monthly call volume</label>
+                <div class="roi-input-with-unit">
+                  <input class="roi-field-input" type="number" id="f-volume" placeholder="e.g. 50000" min="0">
+                  <span class="roi-unit">calls/mo</span>
+                </div>
+              </div>
+              <div class="roi-field-group">
+                <label class="roi-field-label" for="f-cost">Avg. cost per call</label>
+                <div class="roi-input-with-unit">
+                  <span class="roi-unit roi-unit-left">$</span>
+                  <input class="roi-field-input roi-field-input--prefixed" type="number" id="f-cost" placeholder="2.50" min="0" step="0.01">
+                </div>
+              </div>
+            </div>
+
+            <div class="roi-field-group" style="margin-bottom:0;">
+              <label class="roi-field-label" for="f-fcr">Current first-call resolution rate</label>
+              <div class="roi-input-with-unit">
+                <input class="roi-field-input" type="number" id="f-fcr" placeholder="e.g. 55" min="0" max="100">
+                <span class="roi-unit">%</span>
+              </div>
+              <div class="roi-field-hint">% of calls resolved without a callback or escalation</div>
+            </div>
+          </div>
+
+          <button class="roi-cta" onclick="submitROIForm()">
+            Request ROI Report for Implementing Voice Agent
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="roi-cta-sub">We'll follow up within 24 hours with a tailored report.</p>
+        </div>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div id="roi-success" style="display:none;">
+        <div class="roi-success-box">
+          <div class="roi-success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 class="roi-success-title">You're on the list.</h3>
+          <p class="roi-success-msg">We've received your details and will send your personalised ROI report within 24 hours. In the meantime, feel free to explore the ICP map and battle cards above.</p>
+        </div>
+      </div>
+
+      <!-- CONTEXT PANEL -->
+      <div class="roi-context">
+        <div class="roi-context-label">What you'll receive</div>
+        <div class="roi-context-item">
+          <div class="roi-context-icon">→</div>
+          <div>
+            <div class="roi-context-title">Estimated monthly & annual savings</div>
+            <div class="roi-context-desc">Based on your actual call volume and agent cost, not industry averages.</div>
+          </div>
+        </div>
+        <div class="roi-context-item">
+          <div class="roi-context-icon">→</div>
+          <div>
+            <div class="roi-context-title">Break-even timeline</div>
+            <div class="roi-context-desc">How quickly Atoms pays for itself at your scale.</div>
+          </div>
+        </div>
+        <div class="roi-context-item">
+          <div class="roi-context-icon">→</div>
+          <div>
+            <div class="roi-context-title">Resolution rate impact</div>
+            <div class="roi-context-desc">What improving first-call resolution by 20–40% means for your bottom line.</div>
+          </div>
+        </div>
+        <div class="roi-context-divider"></div>
+        <div class="roi-context-note">
+          This is a concept for a lead magnet that could live on smallest.ai, letting high-intent prospects self-identify before a demo call. Prospects who fill this in arrive with context. Your team arrives with data.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer id="footer">
+  <p class="footer-statement">
+    <strong>This isn't a resume.</strong> It's how I think about GTM. I built this page to show, not tell, what I'd bring to the BDM role at Smallest.ai. I've spent the last few years working across outbound, enterprise BD, partnerships, and GTM for technically deep tech B2B products. <strong>This is the translation.</strong>
+  </p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/ajinkya-vajurkar-247a2012b/" target="_blank" class="footer-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:ajinkya.vajurkar@gmail.com" class="footer-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      ajinkya.vajurkar@gmail.com
+    </a>
+    <a href="tel:+918208953583" class="footer-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.19 1.18 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +91-8208953583
+    </a>
+  </div>
+  <div class="footer-bottom">Built by Ajinkya · May 2026 · For Smallest.ai</div>
+</footer>
+
+<script>
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scroll = window.scrollY;
+    const height = document.body.scrollHeight - window.innerHeight;
+    const pct = (scroll / height) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // Accordion
+  function toggleVertical(el) {
+    const isOpen = el.classList.contains('open');
+    const siblings = el.parentElement.querySelectorAll('.vertical-item');
+    siblings.forEach(s => s.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // ROI Form submission
+  function submitROIForm() {
+    const company = document.getElementById('f-company').value.trim();
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const volume = document.getElementById('f-volume').value.trim();
+    const cost = document.getElementById('f-cost').value.trim();
+    const fcr = document.getElementById('f-fcr').value.trim();
+
+    // Basic validation
+    if (!company || !name || !email || !volume || !cost || !fcr) {
+      const fields = document.querySelectorAll('.roi-field-input');
+      fields.forEach(f => {
+        if (!f.value.trim()) {
+          f.style.borderColor = 'rgba(255,80,80,0.6)';
+          f.addEventListener('input', () => f.style.borderColor = '', { once: true });
+        }
+      });
+      return;
+    }
+    if (!email.includes('@')) {
+      document.getElementById('f-email').style.borderColor = 'rgba(255,80,80,0.6)';
+      return;
+    }
+
+    // Hide form, show success
+    document.getElementById('roi-form-wrap').style.display = 'none';
+    document.getElementById('roi-success').style.display = 'block';
+
+    // Log to console (visible in devtools, placeholder for for real CRM integration)
+    console.log('ROI Form submission:', { company, name, email, volume, cost, fcr });
+  }
+</script>
+</body>
+</html>
